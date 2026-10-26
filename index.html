@@ -52,6 +52,39 @@
             opacity: 0.9;
         }
 
+        .clock-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .clock-time {
+            font-size: 3.5em;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .clock-date {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .world-clocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .world-clock-time {
+            font-variant-numeric: tabular-nums;
+        }
+
         .current-weather {
             background: rgba(255, 255, 255, 0.15);
             border-radius: 15px;
@@ -168,8 +201,13 @@
                 font-size: 1.8em;
             }
 
-            .temperature {
+            .temperature,
+            .clock-time {
                 font-size: 2.5em;
+            }
+
+            .world-clocks {
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .weather-details {
@@ -190,7 +228,8 @@
                 font-size: 1.5em;
             }
 
-            .temperature {
+            .temperature,
+            .clock-time {
                 font-size: 2em;
             }
 
@@ -214,6 +253,30 @@
             <div class="header">
                 <h1>🌍 Bexbach Weather</h1>
                 <p>Real-time Weather Information & Forecast</p>
+            </div>
+
+            <div class="clock-box">
+                <div class="clock-time" id="clock-time">--:--:--</div>
+                <div class="clock-date" id="clock-date">&nbsp;</div>
+
+                <div class="world-clocks">
+                    <div class="detail">
+                        <div class="detail-label">London</div>
+                        <div class="detail-value world-clock-time" data-tz="Europe/London">--:--</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">New York</div>
+                        <div class="detail-value world-clock-time" data-tz="America/New_York">--:--</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Dubai</div>
+                        <div class="detail-value world-clock-time" data-tz="Asia/Dubai">--:--</div>
+                    </div>
+                    <div class="detail">
+                        <div class="detail-label">Tokyo</div>
+                        <div class="detail-value world-clock-time" data-tz="Asia/Tokyo">--:--</div>
+                    </div>
+                </div>
             </div>
 
             <div class="current-weather">
@@ -282,5 +345,27 @@
             </div>
         </div>
     </div>
+    <script>
+        function updateClocks() {
+            const now = new Date();
+            const tz = 'Europe/Berlin';
+
+            document.getElementById('clock-time').textContent = now.toLocaleTimeString('de-DE', {
+                timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+            document.getElementById('clock-date').textContent = now.toLocaleDateString('en-GB', {
+                timeZone: tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+
+            document.querySelectorAll('.world-clock-time').forEach(el => {
+                el.textContent = now.toLocaleTimeString('de-DE', {
+                    timeZone: el.dataset.tz, hour: '2-digit', minute: '2-digit'
+                });
+            });
+        }
+
+        updateClocks();
+        setInterval(updateClocks, 1000);
+    </script>
 </body>
 </html>
